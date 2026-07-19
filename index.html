@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hindi Words - Click to Hear Meaning</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg,#74ebd5,#ACB6E5);
+        margin:0;
+        padding:30px;
+    }
+
+    h1{
+        text-align:center;
+        color:#222;
+    }
+
+    p{
+        text-align:center;
+        color:#444;
+        margin-bottom:30px;
+    }
+
+    .container{
+        max-width:800px;
+        margin:auto;
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+        gap:18px;
+    }
+
+    .card{
+        background:white;
+        padding:20px;
+        border-radius:15px;
+        text-align:center;
+        cursor:pointer;
+        box-shadow:0 5px 12px rgba(0,0,0,.2);
+        transition:.25s;
+    }
+
+    .card:hover{
+        transform:scale(1.05);
+        background:#f5f9ff;
+    }
+
+    .hindi{
+        font-size:28px;
+        font-weight:bold;
+        color:#1a237e;
+    }
+
+    .english{
+        margin-top:8px;
+        font-size:18px;
+        color:#444;
+    }
+
+    .hint{
+        text-align:center;
+        margin-top:30px;
+        color:#222;
+        font-weight:bold;
+    }
+</style>
+</head>
+<body>
+
+<h1>📚 Hindi Vocabulary Speaker</h1>
+<p>Click any word to hear its English meaning.</p>
+
+<div class="container">
+
+<div class="card" onclick="speak('Geography')">
+<div class="hindi">भूगोल</div>
+
+</div>
+
+<div class="card" onclick="speak('Rain')">
+<div class="hindi">बरसात</div>
+
+</div>
+
+<div class="card" onclick="speak('Dizzy')">
+<div class="hindi">चक्कर</div>
+
+</div>
+
+<div class="card" onclick="speak('Untimely')">
+<div class="hindi">बेवक्त</div>
+
+</div>
+
+<div class="card" onclick="speak('Buckets')">
+<div class="hindi">बालटियाँ</div>
+
+</div>
+
+<div class="card" onclick="speak('Pulled')">
+<div class="hindi">खिंचकर</div>
+
+</div>
+
+<div class="card" onclick="speak('Neighborhood')">
+<div class="hindi">मोहल्ले</div>
+
+</div>
+
+<div class="card" onclick="speak('Coins')">
+<div class="hindi">सिक्के</div>
+
+</div>
+
+<div class="card" onclick="speak('Getting rid of')">
+<div class="hindi">छुटकारा</div>
+
+</div>
+
+<div class="card" onclick="speak('Piggy bank')">
+<div class="hindi">गुल्लक</div>
+
+</div>
+
+<div class="card" onclick="speak('Prosperous')">
+<div class="hindi">समृद्ध</div>
+
+</div>
+
+<div class="card" onclick="speak('Filtered')">
+<div class="hindi">छनकर</div>
+
+</div>
+
+</div>
+
+<div class="hint">🔊 Click any card to hear the English meaning.</div>
+
+<script>
+function speak(text){
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-US";
+    utterance.rate = 0.9;
+    utterance.pitch = 1;
+    speechSynthesis.speak(utterance);
+}
+</script>
+
+</body>
+</html>
